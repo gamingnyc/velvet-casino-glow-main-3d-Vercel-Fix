@@ -1,0 +1,163 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&display=swap');
+
+@layer base {
+  :root {
+    --background: 15 10% 6%;
+    --foreground: 40 60% 90%;
+
+    --card: 15 12% 10%;
+    --card-foreground: 40 60% 90%;
+
+    --popover: 15 12% 10%;
+    --popover-foreground: 40 60% 90%;
+
+    --primary: 40 80% 55%;
+    --primary-foreground: 15 10% 6%;
+
+    --secondary: 0 60% 20%;
+    --secondary-foreground: 40 60% 90%;
+
+    --muted: 15 8% 15%;
+    --muted-foreground: 30 20% 55%;
+
+    --accent: 40 90% 45%;
+    --accent-foreground: 15 10% 6%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 30 15% 20%;
+    --input: 30 15% 20%;
+    --ring: 40 80% 55%;
+
+    --radius: 0.5rem;
+
+    --gold: 40 80% 55%;
+    --gold-glow: 40 90% 65%;
+    --crimson: 0 65% 25%;
+    --crimson-deep: 0 70% 15%;
+    --felt-green: 140 35% 22%;
+    --mahogany: 15 40% 15%;
+    --warm-light: 35 90% 70%;
+
+    --font-display: 'Cinzel', serif;
+    --font-body: 'Cormorant Garamond', serif;
+
+    --sidebar-background: 15 10% 8%;
+    --sidebar-foreground: 40 60% 90%;
+    --sidebar-primary: 40 80% 55%;
+    --sidebar-primary-foreground: 15 10% 6%;
+    --sidebar-accent: 15 12% 14%;
+    --sidebar-accent-foreground: 40 60% 90%;
+    --sidebar-border: 30 15% 20%;
+    --sidebar-ring: 40 80% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-body);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+  }
+}
+
+/* Dust particle animation */
+@keyframes dust-float {
+  0% {
+    transform: translateY(0) translateX(0) scale(1);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.8;
+  }
+  50% {
+    opacity: 0.4;
+  }
+  90% {
+    opacity: 0.6;
+  }
+  100% {
+    transform: translateY(-100vh) translateX(50px) scale(0.5);
+    opacity: 0;
+  }
+}
+
+@keyframes dust-float-reverse {
+  0% {
+    transform: translateY(0) translateX(0) scale(0.8);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.6;
+  }
+  50% {
+    opacity: 0.3;
+  }
+  85% {
+    opacity: 0.5;
+  }
+  100% {
+    transform: translateY(-80vh) translateX(-40px) scale(0.3);
+    opacity: 0;
+  }
+}
+
+@keyframes glow-pulse {
+  0%, 100% {
+    opacity: 0.4;
+    filter: blur(40px);
+  }
+  50% {
+    opacity: 0.7;
+    filter: blur(60px);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
+}
+
+.dust-particle {
+  animation: dust-float linear infinite;
+}
+
+.dust-particle-reverse {
+  animation: dust-float-reverse linear infinite;
+}
+
+.glow-pulse {
+  animation: glow-pulse 4s ease-in-out infinite;
+}
+
+.shimmer-text {
+  background: linear-gradient(
+    90deg,
+    hsl(var(--gold)) 0%,
+    hsl(var(--gold-glow)) 25%,
+    hsl(var(--warm-light)) 50%,
+    hsl(var(--gold-glow)) 75%,
+    hsl(var(--gold)) 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer 4s linear infinite;
+}
